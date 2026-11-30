@@ -1,0 +1,1 @@
+I fixed the bug in five minutes — the other four hours were finding which of my three fixes broke it.
