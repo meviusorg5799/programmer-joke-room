@@ -10,21 +10,31 @@ def main() -> int:
     script_dir = Path(__file__).resolve().parent
     source = script_dir / "entry.txt"
     if not source.is_file():
-        print(f"error: entry source file not found: {source}", file=sys.stderr)
+        print(
+            f"error: entry source file not found: {source}\n"
+            "hint: entry.txt must exist next to main.py and contain the one-line joke",
+            file=sys.stderr,
+        )
         return 1
 
     text = source.read_text(encoding="utf-8")
     line = text.rstrip("\r\n")
 
     if "\n" in line or "\r" in line:
-        print("error: entry.txt must contain a single line", file=sys.stderr)
+        print(
+            "error: entry.txt must be exactly one line (no newline or carriage return inside the joke)",
+            file=sys.stderr,
+        )
         return 1
     if not line.strip():
-        print("error: entry.txt must not be empty or only whitespace", file=sys.stderr)
+        print(
+            "error: entry.txt is empty or whitespace-only; provide a 1-140 character joke line",
+            file=sys.stderr,
+        )
         return 1
     if len(line) > 140:
         print(
-            f"error: entry is {len(line)} characters; maximum is 140",
+            f"error: entry is {len(line)} characters; maximum allowed is 140 (gate is 1-140 chars)",
             file=sys.stderr,
         )
         return 1
